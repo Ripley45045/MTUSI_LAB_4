@@ -9,14 +9,11 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/**
- * Эксперимент: что происходит, если изменить поле ключа, участвующее в hashCode.
- * Изменяемый ключ существует ТОЛЬКО в этом тесте, в основном коде такого нет.
- */
+
 class MutableKeyExperimentTest {
 
     private static final class MutableKey {
-        private String code; // изменяемое поле, участвует в equals и hashCode
+        private String code; 
 
         MutableKey(String code) {
             this.code = code;
@@ -48,16 +45,15 @@ class MutableKeyExperimentTest {
         Map<MutableKey, String> map = new HashMap<>();
         MutableKey key = new MutableKey("before");
         map.put(key, "value");
-        assertEquals("value", map.get(key)); // до изменения всё работает
+        assertEquals("value", map.get(key)); 
 
         key.setCode("after");
 
-        // тот же самый объект больше не находит своё значение:
         assertNull(map.get(key));
         assertFalse(map.containsKey(key));
-        // и по «старому» значению тоже: в ведре лежит уже изменённый ключ, equals даёт false
+
         assertNull(map.get(new MutableKey("before")));
-        // запись при этом не исчезла — она «потеряна» внутри карты
+
         assertEquals(1, map.size());
         assertTrue(map.containsValue("value"));
     }
