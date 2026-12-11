@@ -8,13 +8,10 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/**
- * Эксперимент: намеренная коллизия. Коллизия (одинаковый hashCode) —
- * не равенство: HashMap после сравнения хешей вызывает equals.
- */
+
 class HashCollisionTest {
 
-    /** Учебный ключ: hashCode у всех экземпляров одинаков, equals — по имени. */
+
     private static final class CollidingKey {
         private final String name;
 
