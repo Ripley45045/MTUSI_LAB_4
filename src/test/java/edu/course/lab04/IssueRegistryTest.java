@@ -100,11 +100,7 @@ class IssueRegistryTest {
         assertThrows(IllegalArgumentException.class, () -> registry.get(null));
     }
 
-    /**
-     * Реальная коллизия: у строк "Aa" и "BB" одинаковый hashCode (2112),
-     * поэтому у IssueId("Aa", 5) и IssueId("BB", 5) совпадают хеш-коды,
-     * но ключи не равны.
-     */
+
     @Test
     void unequalKeysWithSameHashCodeKeepDifferentValues() {
         IssueId first = new IssueId("Aa", 5);
