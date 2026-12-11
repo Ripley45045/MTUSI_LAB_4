@@ -1,9 +1,6 @@
 package edu.course.lab04;
 
-/**
- * Минимальная версия задачи: значение для IssueRegistry.
- * Класс неизменяемый; для сравнения в тестах equals/hashCode учитывают все поля.
- */
+
 public final class ProjectTask {
     private final String id;
     private final String title;
