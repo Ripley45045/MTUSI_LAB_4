@@ -4,8 +4,6 @@ import java.util.Objects;
 
 /**
  * Неизменяемый ключ задачи: код проекта + номер внутри проекта.
- * Оба поля значимы для логического равенства, поэтому именно они
- * (и только они) используются в equals и hashCode.
  */
 public final class IssueId {
     private final String projectCode;
