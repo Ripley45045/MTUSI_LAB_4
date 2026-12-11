@@ -2,10 +2,7 @@ package edu.course.lab04;
 
 import java.util.Objects;
 
-/**
- * Неизменяемая книга. Логическое равенство определяет только ISBN:
- * название не участвует ни в equals, ни в hashCode.
- */
+
 public final class Book {
     private final String isbn;
     private final String title;
